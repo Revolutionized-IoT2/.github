@@ -60,6 +60,7 @@ stores it that way at the next save.
 | `activity` | True reports per period (the former timeline) | 7 | 7 |
 | `markdown` | A note in Markdown | 6 | |
 | `forecast` | A forecast series as bars or a line, with the value now (UI 1.13.0, [forecasts.md](forecasts.md)) | 1 or 2 | |
+| `charging` | EV charging sessions with a business/private toggle, the month's totals and report files (elements with `properties.role` `sessions` and `report`; [ev-charging-report.md](../guides/ev-charging-report.md)) | 5 | |
 
 An element's `properties.member` names the member of an entity report it shows (before, `"{member}"` in
 `properties.value`). Other string properties may still be `"{member}"`, read from the current report.

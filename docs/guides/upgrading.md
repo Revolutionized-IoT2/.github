@@ -111,7 +111,7 @@ In both modes:
   more, only `/riot/workflows` (for the orchestrator) and `/health`.
 - Workflows load as Studio saved them, the RIoT selectors included. Studio's Elsa API
   (`/elsa/api/*`) and login are gone, so scripts that called them must use `/api/workflows` on the
-  orchestrator ([http-api.md](../contracts/http-api.md#workflows-workflowscontroller-apiworkflows)).
+  orchestrator ([http-api.md](../contracts/http-api-automation.md#workflows-workflowscontroller-apiworkflows)).
 - In the embedded mode, set `RIOT2_LATITUDE` and `RIOT2_LONGITUDE` for the orchestrator (compose passes
   them on), and Elsa HTTP endpoint activities listen at `/workflows/*` on the orchestrator's port
   instead of `/api/workflows/*` on Elsa's.

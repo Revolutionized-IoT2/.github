@@ -157,6 +157,12 @@ class DriftTests(unittest.TestCase):
                   'public IActionResult Get(string id) => Ok();\n    [HttpGet("online")]\n    public IActionResult Online() => Ok();')
         self.assertCaught("routes", "/api/nodes/online")
 
+    def test_route_documented_in_another_http_api_file(self):
+        self.edit("RIoT2.Net.Orchestrator/Controllers/NodesController.cs", "public IActionResult Get(string id) => Ok();",
+                  'public IActionResult Get(string id) => Ok();\n    [HttpGet("online")]\n    public IActionResult Online() => Ok();')
+        (self.ws / ".github/docs/contracts/http-api-automation.md").write_text("# More\n| GET | `/api/nodes/online` | x |\n", encoding="utf-8")
+        self.assertEqual([], self.run_checks(["routes"]))
+
     def test_second_route_on_same_method(self):
         self.edit("RIoT2.Net.Orchestrator/Controllers/NodesController.cs", '[HttpGet("{id}/configuration")]',
                   '[HttpGet("{id}/configuration")]\n    [HttpGet("{id}/config")]')

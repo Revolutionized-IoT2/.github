@@ -10,7 +10,7 @@ its source of truth in code.
 | Understand the platform as it is | [architecture/overview.md](architecture/overview.md) |
 | Work on anything as an AI agent | [../AGENTS.md](../AGENTS.md), then the target repository's `AGENTS.md` |
 | Change or consume MQTT messages | [contracts/mqtt-topics.md](contracts/mqtt-topics.md), [contracts/mqtt-delivery.md](contracts/mqtt-delivery.md) |
-| Call or add HTTP/gRPC endpoints | [contracts/http-api.md](contracts/http-api.md) (orchestrator, firmware) and [contracts/http-api-services.md](contracts/http-api-services.md) (node, Elsa, connector, UI) |
+| Call or add HTTP/gRPC endpoints | [contracts/http-api.md](contracts/http-api.md) (orchestrator, firmware), [contracts/http-api-automation.md](contracts/http-api-automation.md) (orchestrator workflows, language models, MCP) and [contracts/http-api-services.md](contracts/http-api-services.md) (node, Elsa, connector, UI) |
 | Deploy, or add an environment variable, port or volume | [contracts/env-vars.md](contracts/env-vars.md), [contracts/images.md](contracts/images.md) |
 | Change node/device configuration, templates, persistence or plugins | [contracts/configuration.md](contracts/configuration.md) |
 | Change the dashboard format or the value schemas of templates | [contracts/dashboard.md](contracts/dashboard.md) |
@@ -21,6 +21,7 @@ its source of truth in code.
 | Deploy variations (Raspberry Pi, ESP32, InfluxDB, Matter, metrics) or operate | [guides/deployment.md](guides/deployment.md) |
 | Build automations in Elsa (activities, schedules, templates) | [guides/automation.md](guides/automation.md) |
 | Make voice announcements on a Google Home or Cast speaker | [guides/google-cast.md](guides/google-cast.md) |
+| Report the cost of charging an EV at home to an employer, per quarter-hour | [guides/ev-charging-report.md](guides/ev-charging-report.md) |
 | Back up or restore | [guides/backup-and-restore.md](guides/backup-and-restore.md) |
 | Upgrade an existing deployment | [guides/upgrading.md](guides/upgrading.md) |
 | Build, test or release a repository, or change CI | [guides/ci.md](guides/ci.md) |
@@ -38,7 +39,7 @@ its source of truth in code.
 .github/
   AGENTS.md                        Workspace guide for AI agents: repo map, commands, platform rules
   README.md                        What this repository contains
-  ROADMAP.md                       Order of work as delivery increments I01–I63, by phase
+  ROADMAP.md                       Order of work as delivery increments I01–I65, by phase
   PLATFORM-REVIEW.md               Redirect: old review sections and IDs → new locations
   profile/README.md                Organization landing page (GitHub profile)
   deploy/                          Compose install: docker-compose.yml, InfluxDB/metrics/Matter/Raspberry Pi files, backup scripts, .env.example
@@ -51,6 +52,7 @@ its source of truth in code.
     contracts/mqtt-delivery.md     Lifecycle (presence, configuration) and delivery semantics
     contracts/http-api.md          REST and gRPC endpoints of every component
 contracts/http-api-services.md the node's, Elsa's, the connector's and the UI's endpoints
+    contracts/http-api-automation.md  The orchestrator's workflow, language model and MCP endpoints
     contracts/env-vars.md          Environment variables of every component and the compose install
     contracts/images.md            Images, ports, users, volumes, health checks
     contracts/configuration.md     Configuration JSON, desired state, StoredObjects, plugins
@@ -60,7 +62,7 @@ contracts/http-api-services.md the node's, Elsa's, the connector's and the UI's 
     contracts/forecasts.md         Forecast values on reports, forecast window routes, command plans
     adr/                           Architecture decision records (status per ADR in the index)
     backlog/                       Maintainer actions, open issues 1–25, optional hardening S1–S12
-    increments/                    Delivery increments I01–I63: scope, dependencies, done checks
+    increments/                    Delivery increments I01–I65: scope, dependencies, done checks
     plans/                         Maintainability plans M1–M12, one file each
     design/                        Designs 7.1–7.5 (reliable delivery, desired state, connectors, ops, security)
     features.md                    Unscheduled feature ideas
@@ -84,7 +86,7 @@ IDs are stable. Use them in commits, issues and other documents.
 | `ADR NNNN` | Decision (accepted, or proposed where the index says so) | [adr/](adr/README.md) |
 | `A1`–`A10` | Architecture item, accepted as ADR 0004–0013 | [architecture/target.md](architecture/target.md) |
 | `7.1`–`7.5` | Design ("design 7.2 phase 0") | [design/](design/README.md) |
-| `I01`–`I61` | Delivery increment ("I15") | [increments/](increments/README.md) |
+| `I01`–`I65` | Delivery increment ("I15") | [increments/](increments/README.md) |
 | `M1`–`M12` | Maintainability plan ("M8 step 3") | [plans/](plans/README.md) |
 | `1`–`25` | Open issue ("backlog item 18") | [backlog/open-issues.md](backlog/open-issues.md) |
 | `S1`–`S12` | Optional hardening item | [backlog/optional-hardening.md](backlog/optional-hardening.md) |

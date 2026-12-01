@@ -121,3 +121,44 @@ increments are in [phase-3-4.md](phase-3-4.md).
   - The maintainer's Echo works in ESPHome mode with the I62 workflow unchanged, and two Echos on two nodes answer
     once.
 - **Release order:** with I62 in Devices `3.1.0`.
+
+### I64. EV charging cost ledger and report (M)
+
+- **Scope:** [ADR 0023](../adr/0023-node-documents.md) and the
+  [EV charging report guide](../guides/ev-charging-report.md): the cost of home charging sessions for an employer,
+  per quarter-hour, with market-priced electricity:
+  - Core `2.5.0`: `NodeDocument`, `NodeDocuments` (the `Data/documents` folder and its name rule) and the node URLs
+    `ApiNodeDocumentsUrl` and `ApiNodeDocumentUrl`.
+  - Node: `GET /api/node/documents` and `GET /api/node/documents/{name}`
+    ([http-api-services.md](../contracts/http-api-services.md)).
+  - Devices: DEFA Power's tariff (margin, flat or day/night transfer, electricity tax), the session ledger (each
+    session's quarter-hours with frozen prices, monthly files, business or private), the commands `sessionUse`,
+    `createReport` and `recalculate`, the reports `sessions`, `monthlyReport` and `sessionUse`, and the CSV and PDF
+    reports. ElectricityPrice's `negativePriceVat`. Messaging's `mail` `attachments`.
+  - Elsa: the template `monthly-charging-report.json`.
+
+  Depends on I58 (ElectricityPrice's `prices` series). Additive: with the tariff at its defaults (0) DEFA Power's costs
+  are unchanged.
+- **Done when:**
+  - RIoT2.Tests' `NodeDocumentsTests` and the `node-documents.json` golden file, the Node's `DocumentEndpointTests`,
+    and Devices' `DefaPowerTests` (the tariff, the ledger, long sessions, late prices, marking, the files, recalculation,
+    bad input) pass.
+  - `ActivityPackTests` runs the template's mail path and `WorkflowTemplateTests` imports it.
+  - The maintainer's DEFA Power charger produces a month's report, and the mail with its CSV and PDF arrives.
+- **Release order:** Core `2.5.0`; then Node and Devices together (the plugin needs a node on Core 2.5.0); then Elsa
+  (template only).
+
+### I65. Charging sessions card (S)
+
+- **Scope:** the UI side of I64:
+  - Orchestrator: `GET /api/nodes/{id}/documents` and `GET /api/nodes/{id}/documents/{name}`, which pass a node's
+    documents on ([http-api.md](../contracts/http-api.md)).
+  - UI: the dashboard card kind `charging`: the sessions of this and last month with a business/private toggle, the
+    month's business totals, the report files and a create button.
+
+  Depends on I64.
+- **Done when:**
+  - RIoT2.Tests' `NodeDocumentServiceTests` and the UI's card tests pass.
+  - On the maintainer's dashboard a session is marked from the card and the month's PDF downloads.
+- **Release order:** Orchestrator, then UI (an older orchestrator answers `404` for the files; the card still lists
+  the sessions).

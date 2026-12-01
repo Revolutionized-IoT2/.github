@@ -34,6 +34,7 @@ every endpoint has a policy for the optional security mode ([design 7.5](../desi
 | `GET /api/device/configuration/templates` | Node; firmware (`ConfigTemplateServer`, port 80) | Orchestrator (`OnlineNodeService`, via `nodeBaseUrl`) | `ApiConfigurationTemplateUrl` |
 | `GET /api/device/status` | Node | Orchestrator (`OnlineNodeService`, via `nodeBaseUrl`) | `ApiDeviceStateUrl` |
 | `POST /api/device/{id}/authorization/start`, `/complete` | Node | Orchestrator (`DeviceAuthorizationService`, via `nodeBaseUrl`) | `ApiDeviceAuthorizationStartUrl`, `ApiDeviceAuthorizationCompleteUrl` |
+| `GET /api/node/documents`, `/api/node/documents/{name}` | Node | Orchestrator (`NodeDocumentService`, via `nodeBaseUrl`) | `ApiNodeDocumentsUrl`, `ApiNodeDocumentUrl` (Core 2.5.0) |
 | `GET /api/oauth/callback` | Orchestrator | The browser, redirected by a device's OAuth provider | `ApiOAuthCallbackPath` |
 | `POST /riot/trigger/{id}` | Elsa | Nothing today (the orchestrator uses the gRPC equivalent) | `ApiWorkflowTriggerUrl` |
 | gRPC `riot.RIoTTriggerService/Trigger` | Elsa | Orchestrator (`ElsaAutomationProvider`, through the outbox) | `riot_trigger.proto` / `riot.proto` |
@@ -55,6 +56,8 @@ origin while the mode is `off`. Controllers are `Viewer` unless a row says other
 | GET | `/api/nodes/{id}/configuration` | Node configuration, with `revision` and `hash`. The `ETag` is the hash; a matching `If-None-Match` gets `304`. `?state=true` returns a copy with each command template's last value as `model`, without an `ETag`. | Node, firmware, UI |
 | POST | `/api/nodes/configuration` | Save a node configuration (body: `NodeDeviceConfiguration` JSON). Returns the id. Admin. | UI |
 | GET | `/api/nodes/{id}/devices/status` | Device states, fetched from the node | UI |
+| GET | `/api/nodes/{id}/documents` | The node's `NodeDocument[]` ([ADR 0023](../adr/0023-node-documents.md)). `404` offline or older node, `502` node failed. | UI |
+| GET | `/api/nodes/{id}/documents/{name}` | One document, at most 20 MB. `400` not a document name (`NodeDocuments`), `404`, `502` as above. | UI |
 | GET | `/api/nodes/{id}/device/templates` | Device templates, fetched from the online node | UI |
 | POST | `/api/nodes/{nodeId}/devices/{deviceId}/authorization` | Connects a device to its account (Orchestrator with Core 2.4.0): body `{ redirectUri, origin }` (`redirectUri` ends in `/api/oauth/callback`), returns `{ authorizeUrl }` for a popup. Keeps a single-use `state` for 10 minutes; `404` unknown or offline node, the node's `400`/`404`/`409`, `429` 100 sign-ins pending, `502`. Admin. | UI |
 | GET | `/api/oauth/callback` | Where the provider sends the browser back (`code`, `state`, or `error`). Anonymous: the `state` is the credential, used once. Passes the code to the node's `.../authorization/complete`; returns a page that posts the result to the UI's `origin` and closes. `400` unknown or expired state. | Browser |
@@ -171,52 +174,10 @@ Orchestrator 1.7.0). The zip format: [backup-and-restore.md](../guides/backup-an
 | GET | `/api/v2/backups/{name}` | Downloads a backup from `Backups/` |
 | POST | `/api/v2/backups/{name}/restore` | Restores a backup from `Backups/`, as above |
 
-### Workflows (`WorkflowsController`, `api/workflows`)
+### Workflows, language models and MCP
 
-The workflow designer's API ([ADR 0016](../adr/0016-integrated-workflows-and-llm.md), Orchestrator 1.21.0).
-It answers the same in both workflow modes: from Elsa in process (`embedded`), or forwarded to the
-online workflow host's `/riot/workflows` (`remote`). `503` (problem details) means the remote host is
-offline. A workflow is Elsa's definition model JSON (`model`), the format of an Elsa export. Saves
-answer `{ succeeded, workflow, errors }`, which is `400` when `succeeded` is false.
-
-| Method | Route | Purpose |
-|---|---|---|
-| GET | `/api/workflows` | `[{ definitionId, name, description, latestVersion, publishedVersion, isReadonly, updatedAt }]` |
-| GET | `/api/workflows/status` | `{ mode, available, engine, host }`: `embedded` or `remote`, and whether the engine answers |
-| GET | `/api/workflows/catalog` | The activities the designer offers: type, category, kind, inputs (with UI hints), outputs and outcomes |
-| GET | `/api/workflows/templates` | Templates for a RIoT selector, `?types=Report,Command,Variable` (default all); `400` on an unknown type |
-| GET | `/api/workflows/runs` | `{ items, totalCount, page, pageSize }`, newest first; `?definitionId=&status=&page=0&pageSize=25` (1–100) |
-| GET | `/api/workflows/runs/{instanceId}` | `{ run, activities, incidents }`: each executed activity with its status, outcomes and error |
-| POST | `/api/workflows/runs/{instanceId}/cancel` | Cancels a run; `204`/`404`. Operator. |
-| POST | `/api/workflows` | Creates a workflow: `{ model, publish }`. Admin. |
-| POST | `/api/workflows/import` | Imports an Elsa export or a template from RIoT2.Elsa's `templates/`: `{ model, publish }`. Admin. |
-| GET | `/api/workflows/{definitionId}` | The latest version with its `model`, or `?version=` |
-| GET | `/api/workflows/{definitionId}/versions` | `[{ id, version, isLatest, isPublished, createdAt }]` |
-| GET | `/api/workflows/{definitionId}/export` | `{ fileName, model }` |
-| PUT | `/api/workflows/{definitionId}` | Saves the draft (a new version when the latest is published): `{ model, publish }`. Admin. |
-| POST | `/api/workflows/{definitionId}/publish` | Publishes the latest version. Admin. |
-| POST | `/api/workflows/{definitionId}/retract` | Unpublishes, so the triggers stop; `204`/`404`. Admin. |
-| DELETE | `/api/workflows/{definitionId}` | Deletes every version; `204`/`404`. Admin. |
-
-### Language models (`LlmController`, `api/llm`)
-
-The *Run LLM* step's connections and runs (ADR 0016, Orchestrator 1.21.0). API keys are stored
-encrypted and never returned.
-
-| Method | Route | Purpose |
-|---|---|---|
-| GET | `/api/llm/connections` | `[{ id, name, description, provider, endpoint, model, apiVersion, hasApiKey, temperature, maxOutputTokens, enabled }]`; `provider` is `OpenAI`, `AzureOpenAI`, `Anthropic` or `OpenAICompatible` |
-| POST | `/api/llm/connections` | Creates one: the fields above with `apiKey` instead of `hasApiKey`. `400 { errors }`. Admin. |
-| PUT | `/api/llm/connections/{id}` | Changes one; `apiKey` null keeps the stored key, `""` removes it. Admin. |
-| DELETE | `/api/llm/connections/{id}` | `204`/`404`. Admin. |
-| POST | `/api/llm/connections/{id}/test` | Asks the model for a one-word answer; the run result. Admin. |
-| POST | `/api/llm/run` | Runs a step: `{ connection, instructions, input, responseFormat, jsonSchema, tools, allowedCommands, maxCommands, maxToolCalls, timeoutSeconds, workflowDefinitionId, workflowInstanceId, activityId }`. `200` or `422` with `{ succeeded, text, json, commands, toolCalls, usage, errorCode, error }`. The remote workflow host calls it. Operator. |
-| GET | `/api/llm/usage` | `{ from, connections, days, recent }`: runs, failures and tokens per connection and per day, and the latest runs; `?days=30` (1–90) and `?connection=` |
-
-### MCP server (`McpController`, `api/v2/mcp`, and `/mcp`)
-
-The AI access page's routes (`/api/v2/mcp/status`, `/api/v2/mcp/configuration`, `/api/v2/mcp/activity`), `/mcp`, the
-remote listener and the tools: [mcp.md](mcp.md) (Orchestrator 1.22.0).
+The orchestrator's workflow management (`api/workflows`), language model (`api/llm`) and MCP (`api/v2/mcp`, `/mcp`)
+routes are in [http-api-automation.md](http-api-automation.md).
 
 ### Security and health
 

@@ -10,7 +10,7 @@ the details are in the phase files below. Increment IDs `I01`–`I63` are stable
 | [phase-0-1.md](phase-0-1.md) | Phase 0 (release) and phase 1 (quality baseline): I01–I13 |
 | [phase-2.md](phase-2.md) | Phase 2 (platform): I14–I34 |
 | [phase-3-4.md](phase-3-4.md) | Phase 3 (extensibility) and phase 4 (features): I35–I48, I55–I58 |
-| [phase-4b.md](phase-4b.md) | Phase 4 (features), continued: I59–I63 |
+| [phase-4b.md](phase-4b.md) | Phase 4 (features), continued: I59–I65 |
 | [optional-security.md](optional-security.md) | Optional security mode, only when needed: I49–I54 |
 
 ## What an increment is
@@ -116,6 +116,8 @@ Change them here and in the linked document before the named increment starts.
 | I61 | Site configuration and installer | M | I12, I21 | ADR 0020 |
 | I62 | Voice satellites over Wyoming | M | I45, I55 | ADR 0022 |
 | I63 | Voice satellites over the ESPHome API | L | I62 | ADR 0022 |
+| I64 | EV charging cost ledger and report | M | I58 | ADR 0023, feature |
+| I65 | Charging sessions card | S | I64 | Feature |
 | I49 | Security: login, users and API keys | M | I34 | 7.5 phase S1, S1 |
 | I50 | Security: realtime gateway | M | I49 | 7.5 phase S2, S2 |
 | I51 | Security: MQTT TLS and ACLs | M | I34 | 7.5 phase S3, S3 |

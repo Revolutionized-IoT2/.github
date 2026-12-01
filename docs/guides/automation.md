@@ -157,7 +157,7 @@ Recipes:
 ## Templates
 
 [RIoT2.Elsa/templates](https://github.com/Revolutionized-IoT2/RIoT2.Elsa/tree/master/templates)
-has six workflows to start from:
+has seven workflows to start from:
 
 | File | What it does |
 |---|---|
@@ -167,6 +167,7 @@ has six workflows to start from:
 | `llm-heat-schedule.json` | When the next 24 hours' lowest temperature drops below 3 °C, a language model plans the heat pump between 18 and 22 °C from the prices, the weather forecast and the inside temperature (Trigger, Forecast, Threshold, Data, Run LLM, Command Plan) |
 | `sauna-ready-announcement.json` | When the sauna gets above 80 °C, a Google Cast speaker says "Sauna is ready"; again only after it has cooled below 60 °C (Trigger, Threshold, Output; [google-cast.md](google-cast.md)) |
 | `voice-assistant.json` | What a voice satellite heard goes to a language model that may read values and send the commands you allow; the satellite speaks its answer, or a short apology when the model fails (Trigger, Run LLM, Output; [voice-satellite.md](voice-satellite.md)) |
+| `monthly-charging-report.json` | On the 3rd of every month at 08:00 DEFA Power writes last month's EV charging cost report; when it is there, a Messaging device mails its CSV and PDF (Schedule, Compare, Output; Trigger, Compare, Output; [ev-charging-report.md](ev-charging-report.md)) |
 
 1. Download the file. On the UI's **Workflows** page, choose **Import** and pick it.
 2. Open the imported workflow. In each RIoT activity, choose your own report or command; the

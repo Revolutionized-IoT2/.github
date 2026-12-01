@@ -1,6 +1,6 @@
 # Voice satellites: talk to RIoT2 through an Amazon Echo
 
-Applies to: the Voice satellite device (`VoiceSatellite`) of RIoT2.Net.Devices 3.1.0, the `voice-assistant.json`
+Applies to: the Voice satellite device (`VoiceSatellite`) of RIoT2.Net.Devices 2.3.0, the `voice-assistant.json`
 workflow template, and `deploy/compose.voice.yml`. It works with any Wyoming voice satellite, and with hassmic over
 the ESPHome native API. This guide uses an Amazon Echo Dot 2nd gen (model RS03QR) running
 [echo-dot-assist](https://github.com/Gamer92000/echo-dot-assist), which replaces Alexa with a local daemon (hassmic)

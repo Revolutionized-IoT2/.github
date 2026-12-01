@@ -21,7 +21,7 @@ increments are in [phase-3-4.md](phase-3-4.md).
     and the endpoint's token check.
   - The template imports (`WorkflowTemplateTests`).
   - The maintainer's speaker says "Sauna is ready" from the published template.
-- **Release order:** Devices `3.0.0` (with the Netatmo and Eufy changes already in it), then Elsa (templates only).
+- **Release order:** Devices `2.2.0` (with the Netatmo and Eufy changes already in it), then Elsa `2.2.0` (templates only).
 
 ### I60. Dashboard and workflow building over MCP (M)
 
@@ -40,7 +40,7 @@ increments are in [phase-3-4.md](phase-3-4.md).
   - `McpEndToEndTests.AnAssistantBuildsADashboardCardAndUndoesIt` passes: an MCP client adds a page and a card,
     a wrong card is refused with a reason, the notices are published, and a restore undoes the card.
   - The UI's catalog, store and access tests pass, and an open dashboard reloads after an assistant's change.
-- **Release order:** Orchestrator `1.25.0`, then UI `1.14.0` (the UI uploads its catalog to an orchestrator that
+- **Release order:** Orchestrator `1.27.0` (it carries 1.25.0 and 1.26.0), then UI `1.14.0` (the UI uploads its catalog to an orchestrator that
   has the route; an older orchestrator just doesn't get it).
 
 ### I61. Site configuration and installer (M)
@@ -95,7 +95,7 @@ increments are in [phase-3-4.md](phase-3-4.md).
   - The template imports (`WorkflowTemplateTests`); `deploy-check.yml` validates `compose.voice.yml`.
   - The maintainer's Echo Dot 2 (RS03QR) answers a question about a value and switches a device, in Finnish and in
     English. Check on it whether `speak` plays while the Echo is idle (an announcement).
-- **Release order:** Devices `3.1.0` (after `3.0.0` of I59), then Elsa (templates only). `compose.voice.yml` needs
+- **Release order:** Devices `2.3.0` (after `2.2.0` of I59), then Elsa `2.3.0` (templates only). `compose.voice.yml` needs
   no release.
 
 ### I63. Voice satellites over the ESPHome API (L)
@@ -120,7 +120,7 @@ increments are in [phase-3-4.md](phase-3-4.md).
     word, timers across a reconnect, the time, a key given and another key refused, invalid parameters.
   - The maintainer's Echo works in ESPHome mode with the I62 workflow unchanged, and two Echos on two nodes answer
     once.
-- **Release order:** with I62 in Devices `3.1.0`.
+- **Release order:** with I62 in Devices `2.3.0`.
 
 ### I64. EV charging cost ledger and report (M)
 
@@ -145,8 +145,8 @@ increments are in [phase-3-4.md](phase-3-4.md).
     bad input) pass.
   - `ActivityPackTests` runs the template's mail path and `WorkflowTemplateTests` imports it.
   - The maintainer's DEFA Power charger produces a month's report, and the mail with its CSV and PDF arrives.
-- **Release order:** Core `2.5.0`; then Node and Devices together (the plugin needs a node on Core 2.5.0); then Elsa
-  (template only).
+- **Release order:** Core `2.5.0`; then Node `2.5.0` and Devices `2.3.0` together (the plugin needs a node on Core
+  2.5.0); then Elsa `2.3.0` (template only).
 
 ### I65. Charging sessions card (S)
 
@@ -160,5 +160,5 @@ increments are in [phase-3-4.md](phase-3-4.md).
 - **Done when:**
   - RIoT2.Tests' `NodeDocumentServiceTests` and the UI's card tests pass.
   - On the maintainer's dashboard a session is marked from the card and the month's PDF downloads.
-- **Release order:** Orchestrator, then UI (an older orchestrator answers `404` for the files; the card still lists
+- **Release order:** Orchestrator `1.28.0`, then UI `1.16.0` (an older orchestrator answers `404` for the files; the card still lists
   the sessions).

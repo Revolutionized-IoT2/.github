@@ -1,6 +1,6 @@
 # Google Cast speakers: voice announcements
 
-Applies to: the Google Cast speaker device (`GoogleCast`) of RIoT2.Net.Devices 3.0.0. It works with Google Home,
+Applies to: the Google Cast speaker device (`GoogleCast`) of RIoT2.Net.Devices 2.2.0. It works with Google Home,
 Nest Audio, Nest Mini, Nest Hub, Chromecast, Cast-enabled speakers and speaker groups. Workflows use it to say
 things such as "Sauna is ready".
 

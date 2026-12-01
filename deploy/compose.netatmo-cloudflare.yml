@@ -1,4 +1,4 @@
-# Netatmo's webhook (RIoT2.Net.Devices 3.0.0) through a Cloudflare Tunnel: Netatmo pushes camera, doorbell and alarm
+# Netatmo's webhook (RIoT2.Net.Devices 2.2.0) through a Cloudflare Tunnel: Netatmo pushes camera, doorbell and alarm
 # events to the node without a port being opened. Guide: docs/guides/netatmo.md.
 #
 #   docker compose --profile node -f docker-compose.yml -f compose.netatmo-cloudflare.yml up -d --wait

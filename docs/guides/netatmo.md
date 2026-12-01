@@ -1,8 +1,8 @@
 # Netatmo devices
 
-Applies to: the Netatmo Security and Netatmo Weather devices of RIoT2.Net.Devices 3.0.0, on a Node built on Core 2.4.0,
+Applies to: the Netatmo Security and Netatmo Weather devices of RIoT2.Net.Devices 2.2.0, on a Node built on Core 2.4.0,
 with an Orchestrator and UI that connect devices to their accounts. Upgrading from the earlier devices:
-[upgrading.md](upgrading.md#netatmo-devices-devices-300).
+[upgrading.md](upgrading.md#netatmo-devices-devices-220).
 
 The devices use the Netatmo Connect API with your own Netatmo app. You create the app once; after that, the UI
 connects each device with **Connect to Netatmo**. Security events arrive through Netatmo's webhook when the node is

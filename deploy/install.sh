@@ -788,4 +788,7 @@ if [[ "$compose_files" == *compose.lan.yml* ]]; then
 elif [[ -n "$has_orchestrator" ]]; then
   note "UI:            http://$(env_value "$deploy/.env" RIOT2_HOST):$(env_value "$deploy/.env" RIOT2_UI_HOST_PORT 80)/"
 fi
+if [[ "$compose_files" == *compose.voice.yml* ]]; then
+  note "Voice:         sttUrl tcp://whisper:10300, ttsUrl tcp://piper:10200 (a node on another host: tcp://$(env_value "$deploy/.env" RIOT2_HOST):10300 and :10200)"
+fi
 if [[ -n "$backup_dir" ]]; then note "The installation before the changes: $backup_dir"; fi

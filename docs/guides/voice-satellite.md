@@ -65,7 +65,7 @@ Choose an engine for each direction in the device's parameters (step 3).
   ```
 
   Run it on the strongest machine you have (the NAS), not on a Raspberry Pi: Whisper is CPU-heavy. A node on another
-  host reaches it through the published ports. Set the variables in `.env` ([env-vars.md](../contracts/env-vars.md#compose-install-deploy)):
+  host reaches it through the published ports. With the installer, add `compose.voice.yml` to `COMPOSE_FILE` in the site's `deploy.env` (the QNAP template has it); a node in the same stack then uses `tcp://whisper:10300` and `tcp://piper:10200`. Set the variables in `.env` ([env-vars.md](../contracts/env-vars.md#compose-install-deploy)):
 
   | Language | `RIOT2_WHISPER_MODEL` | Piper voice (`ttsVoice`) |
   |---|---|---|

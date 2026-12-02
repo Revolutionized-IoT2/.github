@@ -694,6 +694,9 @@ try {
     elseif ($hasOrchestrator) {
         Write-Note "UI:            http://$(Get-EnvValue $deployEnv 'RIOT2_HOST'):$(Get-EnvValue $deployEnv 'RIOT2_UI_HOST_PORT' '80')/"
     }
+    if ($composeFiles -like '*compose.voice.yml*') {
+        Write-Note "Voice:         sttUrl tcp://whisper:10300, ttsUrl tcp://piper:10200 (a node on another host: tcp://$(Get-EnvValue $deployEnv 'RIOT2_HOST'):10300 and :10200)"
+    }
     if ($script:backupDir) { Write-Note "The installation before the changes: $($script:backupDir)" }
 }
 catch {

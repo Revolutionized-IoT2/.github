@@ -135,7 +135,7 @@ increments are in [phase-3-4.md](phase-3-4.md).
     session's quarter-hours with frozen prices, monthly files, business or private), the commands `sessionUse`,
     `createReport` and `recalculate`, the reports `sessions`, `monthlyReport` and `sessionUse`, and the CSV and PDF
     reports. ElectricityPrice's `negativePriceVat`. Messaging's `mail` `attachments`.
-  - Elsa: the template `monthly-charging-report.json`.
+  - Elsa: the templates `defa-power-prices.json` and `monthly-charging-report.json`.
 
   Depends on I58 (ElectricityPrice's `prices` series). Additive: with the tariff at its defaults (0) DEFA Power's costs
   are unchanged.

@@ -1,7 +1,7 @@
 # EV charging cost report
 
 Applies to: the DEFA Power, Electricity Price and Messaging devices of RIoT2.Net.Devices (with a node on RIoT2.Core
-2.5.0), the `monthly-charging-report.json` workflow template of RIoT2.Elsa and the UI's *Charging sessions* card. It
+2.5.0), the `defa-power-prices.json` and `monthly-charging-report.json` workflow templates of RIoT2.Elsa and the UI's *Charging sessions* card. It
 gives an employer the cost of an electric car's charging at home, per quarter-hour, with a market-priced
 (exchange-price) electricity contract.
 
@@ -38,15 +38,16 @@ workflow mails both.
    - Set `negativePriceVat` to `false` when your contract adds no VAT to negative spot prices (many Finnish
      exchange-price contracts don't); the default adds it.
    - Set the `prices` report's `precision` parameter to `4`: the default 2 rounds the price before it is costed.
-2. In a workflow, send the `prices` report to DEFA Power's `prices` command whenever it changes: a **RIoT Trigger**
-   named `Prices` on the `prices` report, and a **RIoT Output** to the `prices` command with the value
+2. Import the template `defa-power-prices.json` ([automation.md](automation.md#templates)) on the **Workflows** page. In
+   **Prices** choose the Electricity Price device's `prices` report and in **SendPrices** DEFA Power's `prices`
+   command, then publish. It sends the series whenever it changes; the SendPrices script is
 
    ```javascript
    const data = getOutputFrom('Prices', 'EventData'); const text = typeof data === 'string' ? data : String(data);
    return (text.startsWith('{') ? JSON.parse(text) : data).value;
    ```
 
-   DEFA Power keeps three days of prices.
+   If you build the workflow yourself, name the **RIoT Trigger** `Prices`. DEFA Power keeps three days of prices.
 
 ## 2. Set the tariff
 

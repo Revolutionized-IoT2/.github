@@ -155,6 +155,9 @@ UI's dashboard in a WebView, and receives Firebase push notifications on the top
 
 - It needs your own Firebase project. Restrict the API key to the app.
 - Point it at the UI's URL from its Settings screen.
+- Allow notifications when the app asks. On Android 13 or later, pushes stay hidden until the app is
+  allowed to show notifications. If you denied the prompt, allow them in the system settings
+  (*Apps > RIoT2 > Notifications*).
 
 ## Matter (Apple Home, Google Home, Amazon Alexa)
 

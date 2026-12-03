@@ -32,6 +32,7 @@ Golden files: `messages/forecast-series.json` and `http/forecast-summary.json` i
 |---|---|
 | Electricity Price | `prices`: from local midnight today until tomorrow's end once ENTSO-E publishes it, `confirmed`, c/kWh with VAT; sent when it changes (the `price` report is unchanged) |
 | Weather Forecast | `temperature` °C, `precipitation` mm, `windSpeed` m/s, `cloudCover` %, `solarRadiation` W/m², `humidity` %: hourly, `forecast`, from the current hour on; Open-Meteo or FMI open data |
+| Water Consumption (2.4.0) | `dailyHistory`: water use per local day for the last 30 days, `confirmed`, l, `P1D`; a past series, sent when it changes |
 
 ## Forecast routes (`ForecastsController`, `api/v2/forecasts`)
 

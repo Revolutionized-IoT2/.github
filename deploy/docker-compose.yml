@@ -74,7 +74,7 @@ services:
       start_period: 10s
 
   orchestrator:
-    image: ghcr.io/revolutionized-iot2/riot2-orchestrator:1.28.0
+    image: ghcr.io/revolutionized-iot2/riot2-orchestrator:1.28.1
     restart: unless-stopped
     depends_on:
       mosquitto:
@@ -113,7 +113,7 @@ services:
   # The separate workflow host, for RIOT2_WORKFLOW_MODE=remote only. The UI's Workflows pages reach it
   # through the orchestrator; it has no UI of its own since 2.0.0.
   elsa:
-    image: ghcr.io/revolutionized-iot2/riot2-elsa:2.3.0
+    image: ghcr.io/revolutionized-iot2/riot2-elsa:2.4.0
     profiles: [remote-workflows]
     restart: unless-stopped
     depends_on:
@@ -155,7 +155,7 @@ services:
       - "${RIOT2_UI_HOST_PORT:-80}:8080"
 
   node:
-    image: ghcr.io/revolutionized-iot2/riot2-node:2.5.0
+    image: ghcr.io/revolutionized-iot2/riot2-node:2.5.1
     profiles: [node]
     restart: unless-stopped
     depends_on:

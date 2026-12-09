@@ -108,7 +108,8 @@ In the UI, add **Voice satellite** to a node from its device templates:
 
 The node connects to the Echo at start and again whenever the connection drops. The `state` report shows
 `offline` until it is connected, then `idle`, `listening`, `thinking` and `speaking`. The device keeps running while
-the Echo is unreachable and shows why.
+the Echo is unreachable and shows why. Once the device is saved with a `host`, the UI's **Monitoring** menu also adds
+a link to the Echo's own settings page (`http://<host>:28931/`).
 
 With `esphome`, the Echo fetches each answer from the node (`GET /api/voice/audio/{token}`, kept an hour), so it
 must reach `nodeBaseUrl`. These reports and commands work only with `esphome`:

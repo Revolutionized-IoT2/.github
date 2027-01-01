@@ -82,7 +82,7 @@ origin while the mode is `off`. Controllers are `Viewer` unless a row says other
 | GET | `/api/report/templates` | Report templates | Elsa (activity pickers) |
 | GET | `/api/command/{id}/value` | Last command value | Elsa `RIoTData` |
 | GET | `/api/command/templates` | Command templates | Elsa |
-| POST | `/api/command/execute` | Body: `Command`. Queues it like `POST /api/v2/commands` with the default time-to-live. Returns `200` once **queued**, `400` when no node owns the command id. Operator. | UI, Elsa `RIoTOutput` |
+| POST | `/api/command/execute` | Body: `Command`. Queues it like `POST /api/v2/commands` with the default time-to-live. Returns `200` once **queued**, `400` when no node owns the command id. A variable id sets the variable instead (Orchestrator 1.29.0): `200` once stored, `400` when the value doesn't fit its type. Operator. | UI, Elsa `RIoTOutput` |
 | GET | `/api/variable/{id}/value` | Variable value | Elsa `RIoTData` |
 | GET | `/api/variable/templates` | Variable templates | Elsa |
 

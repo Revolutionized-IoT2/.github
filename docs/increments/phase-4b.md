@@ -177,8 +177,8 @@ increments are in [phase-3-4.md](phase-3-4.md).
 - **Done when:**
   - RIoT2.Tests' `DeviceRecoveryTests` and the `device-status-recovery.json` golden file pass.
   - On the maintainer's node a device whose API fails recovers by itself once the API is back.
-- **Release order:** Core `2.6.0`; then Node `2.6.0` and Devices `2.4.0` together; then Orchestrator `1.29.0` and UI
-  `1.17.0`. Released together with I67.
+- **Release order:** Core `2.6.0`; then Elsa `2.5.0` (its package is what the orchestrator's engine is built from) and
+  Node `2.6.0` and Devices `2.4.0` together; then Orchestrator `1.29.0` and UI `1.17.0`. Released together with I67.
 
 ### I67. Health events, restart and system state (M)
 
@@ -194,7 +194,7 @@ increments are in [phase-3-4.md](phase-3-4.md).
   - RIoT2.Tests' `DeviceEventLogTests` and `NodeHealthTests`, the Node's restart test and the end-to-end tests pass.
   - A failing device shows its events on the System page, a node restart from the page comes back, and the template
     sets a "System healthy" variable.
-- **Release order:** with I66; then Elsa `2.5.0` (template only).
+- **Release order:** with I66; Elsa `2.5.0` (also the Elsa 3.12.0 update) before Orchestrator `1.29.0`.
 
 ### I68. Firmware restart (S)
 

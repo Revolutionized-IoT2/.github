@@ -75,7 +75,7 @@ The shared preset ([I33](../docs/increments/phase-2.md#i33-supply-chain-s), plan
 
 - You must change the template here first, then copy it to every repository in the same pass.
 - A repository must not set a different version for a package in the shared block.
-- Test projects use `MSTest.Sdk/4.4.1` in the project `Sdk` attribute (it can't be centrally
+- Test projects use `MSTest.Sdk/4.5.3` in the project `Sdk` attribute (it can't be centrally
   managed). Matter's tests stay on xUnit 2.x.
 - Dockerfiles must copy `Directory.Build.props` and `Directory.Packages.props` next to the
   project file before `dotnet restore`.

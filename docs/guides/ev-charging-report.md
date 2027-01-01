@@ -107,9 +107,10 @@ The files are `charging-<yyyy-MM>-<id>.csv` and `.pdf` in the node's documents f
 
 In the dashboard editor, add a **Charging sessions** card. Bind its *Sessions* element to DEFA Power's **charging
 sessions** report and **mark charging session** command, and its *Create report* element to the **create charging
-cost report** command. The card lists this and last month's sessions with their kWh and cost, marks one still
-charging, an incomplete one and an estimated one, totals the business sessions, and links the month's CSV and PDF
-through the orchestrator (`GET /api/nodes/{id}/documents/{name}`).
+cost report** command. The card lists the newest sessions of this and last month (three, unless its *Sessions on the
+card* setting says otherwise) with their kWh and cost, marks one still charging, an incomplete one and an estimated
+one, totals the business sessions, and links the month's CSV and PDF through the orchestrator
+(`GET /api/nodes/{id}/documents/{name}`). **All sessions** opens the whole list.
 
 ## A wrong tariff
 

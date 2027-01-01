@@ -28,7 +28,7 @@ services:
       RIOT2_MCP_ALLOWED_SUBJECTS: ${RIOT2_MCP_ALLOWED_SUBJECTS:-}
 
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.7
+    image: cloudflare/cloudflared:2026.12.2
     restart: unless-stopped
     depends_on:
       orchestrator:

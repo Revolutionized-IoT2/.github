@@ -750,8 +750,9 @@ if [[ -n "$has_orchestrator" ]] && { has_site "$config_zip" || workflow_files_ex
       | sed 's/^matter live \(.*\)/  kept the running Matter pairing (\1 files)/; s/^matter site \(.*\)/  the Matter pairing is the site'"'"'s: \1 files/'
     py_net api-restore --zip /work/restore.zip | sed 's/^/  /'
     # The restore replaces the Matter credentials folder: the site's files for it go back in.
+    # Captured first: "| grep -q" would exit at the match and stop seed_volumes before the other volumes.
     if grep -q '^volume orchestrator-matter ' "$work/rules.txt" \
-      && seed_volumes "$answer_secrets" 2> /dev/null | grep -qx orchestrator-matter; then
+      && seeded="$(seed_volumes "$answer_secrets" 2> /dev/null)" && grep -qx orchestrator-matter <<< "$seeded"; then
       compose restart orchestrator > /dev/null
       compose up -d --wait --wait-timeout 300 > /dev/null
       py_net api-wait

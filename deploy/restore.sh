@@ -75,7 +75,9 @@ fi
 compose up --detach --wait --wait-timeout 180
 
 if [[ -d "$source/influxdb" ]]; then
-  if compose config --services | grep -qx influxdb; then
+  # Not "compose config --services | grep -q": grep exits at the match, and pipefail then reports compose's SIGPIPE.
+  services="$(compose config --services)"
+  if grep -qx influxdb <<< "$services"; then
     echo "InfluxDB: influx restore --full"
     compose cp "$source/influxdb" influxdb:/tmp/riot2-restore
     # shellcheck disable=SC2016 # expanded in the container, where the token is set

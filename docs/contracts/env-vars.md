@@ -82,6 +82,7 @@ Rules:
 |---|---|---|
 | `RIOT2_NODE_ID` | Yes | Non-empty. Must match the node id configured in the UI. |
 | `RIOT2_NODE_URL` | Yes | Absolute http/https. Advertised as `nodeBaseUrl`. The orchestrator calls it. |
+| `RIOT2_DEVICE_RETRY_DELAYS` | No | [Retries of failed devices](configuration.md#automatic-retries-node-260): delays in seconds, default `60,120,300,900,1800`, or `off` (Node 2.6.0). |
 
 ### Elsa
 

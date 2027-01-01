@@ -12,12 +12,13 @@ Base: `RIOT2_NODE_URL`, advertised as `nodeBaseUrl`.
 |---|---|---|
 | GET | `/api/node/manifest` | Node image `PackageManifest` |
 | GET | `/api/node/plugin/manifest` | Installed plugin package `PackageManifest` |
-| GET | `/api/device/status` | `DeviceStatus[]` for all devices; `authorization` (Core 2.4.0) for devices that sign in to an account |
+| GET | `/api/device/status` | `DeviceStatus[]` for all devices; `authorization` (Core 2.4.0) for devices that sign in to an account; `recovery` (Core 2.6.0, `{ attempt, maxAttempts, nextAttemptAt?, gaveUp }`) while the node [retries a failed device](configuration.md#automatic-retries-node-260) |
 | GET | `/api/device/configuration/templates` | `DeviceConfiguration[]` templates of the loaded plugins, with `parameterDefinitions`, and `authorization` for devices that sign in to an account |
 | POST | `/api/device/{id}/authorization/start` | Starts a device's account sign-in (Core 2.4.0): body `DeviceAuthorizationStart` (`redirectUri`, `state`), returns `DeviceAuthorizationStartResult` (`authorizeUrl`). `400` bad body or a device that doesn't sign in, `404` unknown device, `409` the device lacks what the sign-in needs, `502` other failures; errors are `{ message }`. Admin. |
 | POST | `/api/device/{id}/authorization/complete` | Completes it with the provider's code: body `DeviceAuthorizationCompletion` (`code`, `redirectUri`); the device exchanges and keeps the tokens. Errors as for start. Admin. |
 | GET | `/api/node/documents` | The files devices wrote into the node's documents folder `Data/documents` (Core 2.5.0, [ADR 0023](../adr/0023-node-documents.md)), such as the EV charging cost report: `NodeDocument[]` (`name`, `size`, `modified`, `contentType`), newest first; `[]` without the folder. |
 | GET | `/api/node/documents/{name}` | Downloads one, with its content type and file name. `400` for a name that isn't a document name (1-128 ASCII letters, digits, `.`, `_`, `-`, starting with a letter or digit, no `..`; `/` and `\` refused on every OS), `404` for a missing one. |
+| GET | `/api/node/logs` | The node's last 200 distinct warnings and errors (Core 2.6.0), newest first: `ServiceLogEntry[]` (`timeStamp`, `level`, `source`, `message`, `exception?`, `deviceId?`, `count`), in memory, without the values of secret device parameters |
 | GET | `/health` | Health: unhealthy (503) while the broker is disconnected |
 
 Its routes are `Viewer` unless a row says otherwise. The Node also maps controllers from plugin assemblies; an action without

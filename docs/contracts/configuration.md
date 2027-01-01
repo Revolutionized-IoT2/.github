@@ -74,6 +74,19 @@ From Orchestrator 1.5.0 and Node 1.5.0 (Core 1.8.0; [design 7.2](../design/desir
 so a Debug build starts real devices. Use Release builds for integration tests and screenshots;
 the end-to-end tests report inconclusive in a Debug build.
 
+## Automatic retries (Node 2.6.0)
+
+A configured .NET node device in state `Error` (a failed start or refresh, or a state it set itself) is stopped,
+started and, with a `refreshSchedule`, refreshed again after each delay of its retry policy
+(`RIoT2.Core/src/Node/Services/DeviceRecoveryService.cs`):
+
+- The policy is the device's `retryDelaysSeconds` (1-20 delays of 1-86400 s, `[]` off; an invalid list falls back to
+  the default) or the node's `RIOT2_DEVICE_RETRY_DELAYS` (default 1, 2, 5, 15 and 30 minutes).
+- After the last retry the device stays in `Error` until its configuration changes or the node restarts. A device that
+  fails again within 5 minutes of a successful retry continues the count.
+- A device that couldn't be configured isn't retried. The scheduled refresh of a device that isn't running is skipped.
+- `GET /api/device/status` shows the retries as `recovery` ([http-api-services.md](http-api-services.md)).
+
 ## Schema (`GET /api/nodes/{id}/configuration`)
 
 Serialized by the orchestrator with `Json.Serialize` (camelCase, enums as numbers; System.Text.Json
@@ -112,6 +125,7 @@ with `RIoT2JsonOptions` since Core 1.11.0, byte for byte what Newtonsoft wrote b
 | `deviceParameters` | Device settings (`Dictionary<string,string>`), bound to typed options (every catalog device since Core 2.0.0) or read with `GetConfiguration<T>`. Keys match case-insensitively since Core 1.16.0. May contain third-party secrets; never commit them. |
 | `parameterDefinitions` | Templates only (Core 1.16.0), omitted when unset: `{ key, type, required, secret, default?, description? }` per parameter; `type` is `0` Text, `1` Number, `2` Integer, `3` Boolean. The orchestrator doesn't store it. |
 | `refreshSchedule` | Optional Quartz cron expression for refreshable devices. Validate with `POST /api/nodes/validatecron`. |
+| `retryDelaysSeconds` | Optional (Core 2.6.0): seconds before each [automatic retry](#automatic-retries-node-260); `[]` turns retries off; omitted uses the node's default. |
 | `reportTemplates[].id` | Globally unique. Becomes `Report.id`. The orchestrator ignores reports without a matching template. |
 | `reportTemplates[].type`, `commandTemplates[].type` | `ValueType`: `0` Boolean, `1` Text, `2` Number, `3` Entity, `4` TextArray |
 | `reportTemplates[].address`, `commandTemplates[].address` | Device-specific address, e.g. the Web device's webhook path or the MQTT device's topic. |

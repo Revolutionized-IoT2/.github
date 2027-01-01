@@ -154,10 +154,24 @@ Recipes:
 - *Announce on a speaker*: RIoT Output to a Google Cast speaker's Speak command, with the value
   `return 'Sauna is ready';` ([google-cast.md](google-cast.md)).
 
+## System state
+
+The orchestrator (1.29.0) has the built-in report **System state** (node Orchestrator, device System), so workflows
+can act when a device or node fails or recovers, and the dashboard can show it. It changes when:
+
+- a .NET node device (Node 2.6.0) fails (`failed`), is retried (`retrying`), runs again (`recovered`) or isn't retried
+  any more (`gaveUp`);
+- a configured node goes offline (`nodeOffline`) or online (`nodeOnline`);
+- the orchestrator has started (`started`), or the counts changed otherwise (`changed`).
+
+Its value has `status` (the words above), `healthy` (no device in error and no configured node offline), `node`,
+`device`, `message`, `attempt`, `maxAttempts`, `devicesInError`, `devicesGivenUp` and `nodesOffline`. Import
+`system-health.json` to keep a variable up to date and be notified of devices that don't recover.
+
 ## Templates
 
 [RIoT2.Elsa/templates](https://github.com/Revolutionized-IoT2/RIoT2.Elsa/tree/master/templates)
-has eight workflows to start from:
+has nine workflows to start from:
 
 | File | What it does |
 |---|---|
@@ -169,6 +183,7 @@ has eight workflows to start from:
 | `voice-assistant.json` | What a voice satellite heard goes to a language model that may read values and send the commands you allow; the satellite speaks its answer, or a short apology when the model fails (Trigger, Run LLM, Output; [voice-satellite.md](voice-satellite.md)) |
 | `monthly-charging-report.json` | On the 3rd of every month at 08:00 DEFA Power writes last month's EV charging cost report; when it is there, a Messaging device mails its CSV and PDF (Schedule, Compare, Output; Trigger, Compare, Output; [ev-charging-report.md](ev-charging-report.md)) |
 | `defa-power-prices.json` | The Electricity Price device's `prices` series goes to DEFA Power's `prices` command whenever it changes (Trigger, Output; [ev-charging-report.md](ev-charging-report.md#1-feed-the-prices-to-defa-power)) |
+| `system-health.json` | A "System healthy" variable for the dashboard from the [system state](#system-state), and a push notification when a device doesn't recover (Trigger, Output, Compare, Notification) |
 
 1. Download the file. On the UI's **Workflows** page, choose **Import** and pick it.
 2. Open the imported workflow. In each RIoT activity, choose your own report or command; the

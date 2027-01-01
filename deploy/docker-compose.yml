@@ -167,6 +167,7 @@ services:
       RIOT2_NODE_ID: ${RIOT2_NODE_ID:-riot2-node-1}
       # The orchestrator calls the node at this URL.
       RIOT2_NODE_URL: http://${RIOT2_HOST:?set RIOT2_HOST in .env}:${RIOT2_NODE_HOST_PORT:-8081}
+      RIOT2_DEVICE_RETRY_DELAYS: ${RIOT2_DEVICE_RETRY_DELAYS:-60,120,300,900,1800}
     ports:
       - "${RIOT2_NODE_HOST_PORT:-8081}:80"
     volumes:

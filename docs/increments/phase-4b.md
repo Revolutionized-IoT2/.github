@@ -162,3 +162,44 @@ increments are in [phase-3-4.md](phase-3-4.md).
   - On the maintainer's dashboard a session is marked from the card and the month's PDF downloads.
 - **Release order:** Orchestrator `1.28.0`, then UI `1.16.0` (an older orchestrator answers `404` for the files; the card still lists
   the sessions).
+
+### I66. Device recovery (M)
+
+- **Scope:**
+  - Core `2.6.0`: `DeviceRecoveryService` restarts failed devices after configurable delays and gives up after the
+    last one ([configuration.md](../contracts/configuration.md#automatic-retries-node-260));
+    `DeviceStatus.recovery` and `DeviceConfiguration.retryDelaysSeconds`.
+  - Node: `RIOT2_DEVICE_RETRY_DELAYS`.
+  - Devices: Electricity Price, Water Consumption and DEFA Power report failures clearly and once.
+  - Orchestrator and UI: the retries on the System page and in the device status, and the delays in the device editor.
+
+  Depends on I45. Additive.
+- **Done when:**
+  - RIoT2.Tests' `DeviceRecoveryTests` and the `device-status-recovery.json` golden file pass.
+  - On the maintainer's node a device whose API fails recovers by itself once the API is back.
+- **Release order:** Core `2.6.0`; then Node `2.6.0` and Devices `2.4.0` together; then Orchestrator `1.29.0` and UI
+  `1.17.0`. Released together with I67.
+
+### I67. Health events, restart and system state (M)
+
+- **Scope:** [ADR 0024](../adr/0024-device-recovery-health-and-restart.md):
+  - Core `2.6.0`: `riot2/node/{id}/devices`, `ServiceLogEntry`, `LogBuffer`, the restart commands and capabilities.
+  - Node: publishes the device states, `GET /api/node/logs`, handles the restart commands.
+  - Orchestrator: events, logs and restart routes on the System page's API, and the `riot2-system-state` report.
+  - UI: failures and recoveries, warnings and errors, and restart buttons on the System page.
+  - Elsa: the template `system-health.json`.
+
+  Depends on I66. Additive.
+- **Done when:**
+  - RIoT2.Tests' `DeviceEventLogTests` and `NodeHealthTests`, the Node's restart test and the end-to-end tests pass.
+  - A failing device shows its events on the System page, a node restart from the page comes back, and the template
+    sets a "System healthy" variable.
+- **Release order:** with I66; then Elsa `2.5.0` (template only).
+
+### I68. Firmware restart (S)
+
+- **Scope:** RIoT2.Ard.Shared handles `system.restart`; M5Core2 and M5Dial `0.7.0` advertise `node-restart/1`.
+
+  Depends on I67.
+- **Done when:** both boards build, the host tests pass, and a board restarts from the System page.
+- **Release order:** M5Core2 and M5Dial `0.7.0`, after I67's Orchestrator.

@@ -17,6 +17,7 @@ If this document and the code disagree, the code wins. Fix this document.
 | `OrchestratorOnline` (5) | `riot2/orchestrator/online` | `{"isOnline":true}`, or `{"isOnline":false}` after a stop or a dropped connection | Yes |
 | `CommandResult` (6) | `riot2/node/{id}/command/result` | `CommandResult` (Core 1.6.0; used from Node 1.4.0 and Orchestrator 1.4.0) | No |
 | `NodeStatus` (7) | `riot2/node/{id}/status` | `NodeStatusMessage` (Core 1.6.0; used from Node 1.5.0 and Orchestrator 1.5.0) | Yes |
+| `NodeDevices` (8) | `riot2/node/{id}/devices` | `NodeDevicesMessage` (Core 2.6.0; used from Node 2.6.0 and Orchestrator 1.29.0) | Yes |
 
 `{id}` is the MQTT client id of the participant, which is also its RIoT2 id:
 
@@ -47,6 +48,7 @@ every dashboard change ([dashboard.md](dashboard.md#versions-orchestrator-1250))
 | `riot2/node/{id}/report` | Node, firmware, Orchestrator (its own reports, under its own id) | Orchestrator, InfluxDB connector, UI: `riot2/node/+/report` |
 | `riot2/node/{id}/command/result` | .NET Node (Node 1.4.0) and firmware (0.5.0), for every command with a `correlationId` | Orchestrator: `riot2/node/+/command/result` (Orchestrator 1.4.0) |
 | `riot2/node/{id}/status` | .NET Node (Node 1.5.0) and firmware (0.5.0): on every connect, before its presence, and whenever its configuration state changes. Orchestrator: an empty retained payload when the node's configuration is deleted. | Orchestrator: `riot2/node/+/status` (Orchestrator 1.5.0) |
+| `riot2/node/{id}/devices` | .NET Node (2.6.0): on every connect, before its presence, and within 2 s of a device state or retry change. Orchestrator: an empty retained payload when the node's configuration is deleted. | Orchestrator: `riot2/node/+/devices` (1.29.0) |
 
 - The UI is a **Dashboard node** (`nodeType` 2) with a new random id on every page load. It
   connects to the broker over WebSockets (`ws://<VITE_MQTT_SERVER>:9001/`) and announces itself on
@@ -168,6 +170,24 @@ peripheral (`"message": "Unknown class"`, four at most, fewer if the message wou
 512-byte packet), and `error` cut to 120 characters. Meaning of each state and the
 orchestrator's sync state: [configuration.md](configuration.md#desired-state).
 
+### `NodeDevicesMessage` and the system state
+
+```json
+{ "devices": [{ "id": "water", "name": "Water", "message": "…", "state": 4, "recovery": { "attempt": 1, "maxAttempts": 5, "nextAttemptAt": 1798797600, "gaveUp": false } }], "timeStamp": 1798797540, "contractVersion": 1 }
+```
+
+Every device of the node that has a configuration, with its `DeviceState` and the node's
+[retries](configuration.md#automatic-retries-node-260). The orchestrator turns changes into events and publishes
+its own report `riot2-system-state` (node Orchestrator, [value](../guides/automation.md#system-state)) for each.
+
+### Restart commands (Core 2.6.0)
+
+The orchestrator publishes `{"id":"system.restart","value":""}` or `{"id":"system.device.restart","value":"<device
+id>"}` on a node's command topic, once and without a `correlationId`, so it is never delivered again. Only a node that
+advertises `node-restart/1` / `device-restart/1` gets them. A .NET node stops its host (the container restarts it), or
+stops and starts the device. Firmware (0.7.0) restarts the board; it leaves a correlated `system.restart` to the views,
+which don't know it.
+
 ### `NodeOnlineMessage` (`RIoT2.Core/src/Contracts/Models/NodeOnlineMessage.cs`)
 
 ```json
@@ -189,7 +209,7 @@ orchestrator's sync state: [configuration.md](configuration.md#desired-state).
 | `grpcBaseUrl` | Workflow nodes only (`RIOT2_WORKFLOW_GRPC_URL`). The orchestrator prefers it over `nodeBaseUrl` for gRPC triggers. |
 | `nodeType` | `0` Unknown, `1` Device (Node, firmware), `2` Dashboard (UI), `3` Workflow (Elsa), `4` Connector (connector SDK, Core 1.22.0; older connectors sent 0). |
 | `manifest`, `pluginManifest` | `PackageManifest` of the node image and of the installed plugin package (.NET Node). |
-| `capabilities` | Optional features (`Contract.Capabilities`). `command-result/1`: the node answers commands with a `CommandResult` (.NET Node 1.4.0, firmware 0.5.0). `desired-state/1`: it publishes its status and skips a configuration it runs (.NET Node 1.5.0, firmware 0.5.0). |
+| `capabilities` | Optional features (`Contract.Capabilities`). `command-result/1`: the node answers commands with a `CommandResult` (.NET Node 1.4.0, firmware 0.5.0). `desired-state/1`: it publishes its status and skips a configuration it runs (.NET Node 1.5.0, firmware 0.5.0). `node-restart/1` and `device-restart/1`: [restart commands](#restart-commands-core-260) (.NET Node 2.6.0; `node-restart/1` also firmware 0.7.0). |
 
 ### `ValueModel`
 

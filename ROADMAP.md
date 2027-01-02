@@ -1,17 +1,17 @@
 # RIoT2 roadmap
 
 Applies to: all repositories. This file covers the order of work only, as
-[delivery increments](docs/increments/README.md) `I01`–`I65`. Each increment ends with releases
+[delivery increments](docs/increments/README.md) `I01`–`I69`. Each increment ends with releases
 and a working installation. Its scope, dependencies and "Done when" checks are in the increment
 files. The work itself is described in:
 
 | What | Where | IDs |
 |---|---|---|
-| Delivery increments | [docs/increments/](docs/increments/README.md) | I01–I65 |
+| Delivery increments | [docs/increments/](docs/increments/README.md) | I01–I69 |
 | Open issues | [docs/backlog/](docs/backlog/README.md) | 1–25, S1–S12 |
 | Implementation plans | [docs/plans/](docs/plans/README.md) | M1–M12 |
 | Designs | [docs/design/](docs/design/README.md) | 7.1–7.5 |
-| Architecture items and decisions (accepted 2026-10-12) | [docs/architecture/target.md](docs/architecture/target.md), [ADRs](docs/adr/README.md) | A1–A10, ADR 0004–0023 |
+| Architecture items and decisions (accepted 2026-10-12) | [docs/architecture/target.md](docs/architecture/target.md), [ADRs](docs/adr/README.md) | A1–A10, ADR 0004–0025 |
 | Feature ideas | [docs/features.md](docs/features.md) | — |
 
 When an increment is done, tick it here with a date and follow the
@@ -114,6 +114,7 @@ Details: [phase-3-4.md](docs/increments/phase-3-4.md).
 - [ ] I66 Device recovery (Core `2.6.0`, Node `2.6.0`, Devices `2.4.0`, Orchestrator `1.29.0`, UI `1.17.0`): a failed device is restarted after 1, 2, 5, 15 and 30 minutes, then left in error; per-device delays; clearer device errors.
 - [ ] I67 Health events, restart and system state (released with I66; Elsa `2.5.0`; [ADR 0024](docs/adr/0024-device-recovery-health-and-restart.md)): device failures, retries and recoveries and recent warnings on the System page, restarting .NET nodes and devices from the UI, and a system state report for workflows and the dashboard.
 - [ ] I68 Firmware restart (M5Core2 and M5Dial `0.7.0`): restarting the boards from the UI.
+- [ ] I69 Remote UI and Mobile access (Core `2.7.0`, Orchestrator `1.30.0`, UI `1.19.0`, Mobile `1.4.0`, `deploy/`; [ADR 0025](docs/adr/0025-remote-ui-access.md), [remote-ui-access.md](docs/guides/remote-ui-access.md)): the UI through a Cloudflare Tunnel behind Cloudflare Access, the `/mqtt` proxy, camera images through the orchestrator, and the app switching between the LAN and the public address.
 
 Other [feature ideas](docs/features.md) are scheduled here when they're picked.
 

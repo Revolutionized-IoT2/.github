@@ -1,0 +1,26 @@
+# Remote access to the UI (ADR 0025): browsers and the Mobile app reach the UI from the internet through
+# a Cloudflare Tunnel, and Cloudflare Access signs the user in before any request arrives. Guide:
+# docs/guides/remote-ui-access.md. Needs UI 1.19.0 or later.
+#
+#   docker compose -f docker-compose.yml -f compose.ui-cloudflare.yml up -d --wait
+#
+# The tunnel connects outwards, so no port is forwarded. In the Cloudflare dashboard, create the Access
+# application for the hostname FIRST, then give the tunnel that public hostname with the service
+# http://ui:8080 (http://ui:80 with compose.lan.yml) and "Protect with Access" turned on, so cloudflared
+# refuses any request without a valid Access token. The UI proxies the whole REST API and the broker:
+# never publish it without Access, and never publish the orchestrator, broker or node directly.
+#
+# With compose.netatmo-cloudflare.yml or compose.mcp-cloudflare.yml, all of them use the same tunnel
+# and token, each through its own public hostname.
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    depends_on:
+      ui:
+        condition: service_healthy
+    # The tunnel's routes are kept in the Cloudflare dashboard; the token is all the container needs.
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN in .env}

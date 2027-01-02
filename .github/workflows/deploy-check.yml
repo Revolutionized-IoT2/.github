@@ -129,6 +129,7 @@ jobs:
           RIOT2_MQTT_IP=broker.example docker compose -f compose.node-raspi.yml config --quiet
           CLOUDFLARE_TUNNEL_TOKEN=token RIOT2_MCP_PUBLIC_URL=https://riot.example.com/mcp RIOT2_MCP_CF_TEAM_DOMAIN=team.cloudflareaccess.com \
             RIOT2_MCP_AUTH_AUDIENCE=aud docker compose -f docker-compose.yml -f compose.mcp-cloudflare.yml config --quiet
+          CLOUDFLARE_TUNNEL_TOKEN=token docker compose -f docker-compose.yml -f compose.ui-cloudflare.yml config --quiet
           # Static LAN addresses (I61): validated only, the runner has no LAN to give them on.
           lan() {
             RIOT2_LAN_IP_MQTT=192.0.2.30 RIOT2_LAN_IP_UI=192.0.2.31 RIOT2_LAN_IP_ORCHESTRATOR=192.0.2.32 RIOT2_LAN_IP_NODE=192.0.2.33 \

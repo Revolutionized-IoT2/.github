@@ -2,7 +2,7 @@
 
 Applies to: all repositories. This is the order of work, cut into increments that can each be
 delivered on their own. The [roadmap](../../ROADMAP.md) lists them by phase with checkboxes;
-the details are in the phase files below. Increment IDs `I01`–`I68` are stable. Created
+the details are in the phase files below. Increment IDs `I01`–`I69` are stable. Created
 2026-10-12 from the backlog, plans M1–M12, designs 7.1–7.5 and the accepted ADRs.
 
 | File | Increments |
@@ -10,7 +10,7 @@ the details are in the phase files below. Increment IDs `I01`–`I68` are stable
 | [phase-0-1.md](phase-0-1.md) | Phase 0 (release) and phase 1 (quality baseline): I01–I13 |
 | [phase-2.md](phase-2.md) | Phase 2 (platform): I14–I34 |
 | [phase-3-4.md](phase-3-4.md) | Phase 3 (extensibility) and phase 4 (features): I35–I48, I55–I58 |
-| [phase-4b.md](phase-4b.md) | Phase 4 (features), continued: I59–I68 |
+| [phase-4b.md](phase-4b.md) | Phase 4 (features), continued: I59–I69 |
 | [optional-security.md](optional-security.md) | Optional security mode, only when needed: I49–I54 |
 
 ## What an increment is
@@ -121,6 +121,7 @@ Change them here and in the linked document before the named increment starts.
 | I66 | Device recovery | M | I45 | Feature |
 | I67 | Health events, restart and system state | M | I66 | Feature |
 | I68 | Firmware restart | S | I67 | Feature |
+| I69 | Remote UI and Mobile access | M | I57 | ADR 0025 |
 | I49 | Security: login, users and API keys | M | I34 | 7.5 phase S1, S1 |
 | I50 | Security: realtime gateway | M | I49 | 7.5 phase S2, S2 |
 | I51 | Security: MQTT TLS and ACLs | M | I34 | 7.5 phase S3, S3 |

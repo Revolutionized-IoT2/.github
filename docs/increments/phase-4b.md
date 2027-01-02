@@ -203,3 +203,20 @@ increments are in [phase-3-4.md](phase-3-4.md).
   Depends on I67.
 - **Done when:** both boards build, the host tests pass, and a board restarts from the System page.
 - **Release order:** M5Core2 and M5Dial `0.7.0`, after I67's Orchestrator.
+
+### I69. Remote UI and Mobile access (M)
+
+- **Scope:** [ADR 0025](../adr/0025-remote-ui-access.md):
+  - Core `2.7.0`: `ApiNodeDownloadUrl`.
+  - Orchestrator: `GET /api/nodes/{id}/downloads/{name}` for a node's images.
+  - UI: `/mqtt` proxy (`MQTT_WS_UPSTREAM`), `wss://` on https pages, legacy state-changing `GET`s refused from the
+    internet, image cards through the orchestrator.
+  - Mobile: the remote URL setting and choosing the address by probing the LAN.
+  - `deploy/compose.ui-cloudflare.yml` and the [guide](../guides/remote-ui-access.md).
+
+  Depends on I57. Additive.
+- **Done when:**
+  - RIoT2.Tests' `NodeDocumentServiceTests`, the UI's `entrypoint` tests and the Mobile's `RemoteAccessTests` pass.
+  - On the maintainer's phone, away from home, the app signs in to Cloudflare Access, shows live values and a camera
+    image, and runs a command; back home it uses the LAN address.
+- **Release order:** Core `2.7.0`, Orchestrator `1.30.0`, UI `1.19.0`, then Mobile `1.4.0`.

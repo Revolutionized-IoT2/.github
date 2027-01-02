@@ -23,8 +23,10 @@ This is deliberate. It keeps the system simple to install and run.
 
 - **Keep the network isolated.**
   - Don't forward RIoT2 ports (1883, 9001, 80, 8080–8083, 5003) to the Internet.
-  - Use a VPN for remote access.
-  - The one exception is the MCP server's remote listener (port 8090), which validates a signed token
+  - Use a VPN for remote access, or publish only the UI through a Cloudflare Tunnel behind a
+    Cloudflare Access login, as [remote-ui-access.md](remote-ui-access.md) describes. Whoever passes
+    that login has full control.
+  - The other exception is the MCP server's remote listener (port 8090), which validates a signed token
     on every request; publish it only through a tunnel with a login in front, as
     [remote-ai-access.md](remote-ai-access.md) describes. `/mcp` on port 8080 is as open as the REST API.
 - **Treat stored data as secret.**

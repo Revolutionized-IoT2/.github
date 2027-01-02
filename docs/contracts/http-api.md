@@ -35,6 +35,7 @@ every endpoint has a policy for the optional security mode ([design 7.5](../desi
 | `GET /api/device/status` | Node | Orchestrator (`OnlineNodeService`, via `nodeBaseUrl`) | `ApiDeviceStateUrl` |
 | `POST /api/device/{id}/authorization/start`, `/complete` | Node | Orchestrator (`DeviceAuthorizationService`, via `nodeBaseUrl`) | `ApiDeviceAuthorizationStartUrl`, `ApiDeviceAuthorizationCompleteUrl` |
 | `GET /api/node/documents`, `/api/node/documents/{name}` | Node | Orchestrator (`NodeDocumentService`, via `nodeBaseUrl`) | `ApiNodeDocumentsUrl`, `ApiNodeDocumentUrl` (Core 2.5.0) |
+| `GET /api/download/{filename}` | Node (Devices plugin) | Browsers on the LAN, firmware, Orchestrator (`NodeDocumentService`, via `nodeBaseUrl`) | `ApiNodeDownloadUrl` (Core 2.7.0) |
 | `GET /api/oauth/callback` | Orchestrator | The browser, redirected by a device's OAuth provider | `ApiOAuthCallbackPath` |
 | `POST /riot/trigger/{id}` | Elsa | Nothing today (the orchestrator uses the gRPC equivalent) | `ApiWorkflowTriggerUrl` |
 | gRPC `riot.RIoTTriggerService/Trigger` | Elsa | Orchestrator (`ElsaAutomationProvider`, through the outbox) | `riot_trigger.proto` / `riot.proto` |
@@ -42,7 +43,8 @@ every endpoint has a policy for the optional security mode ([design 7.5](../desi
 ## Orchestrator (`RIoT2.Net.Orchestrator/Controllers`)
 
 Base: `RIOT2_ORCHESTRATOR_URL`, or the UI's origin through its `/api` proxy. CORS allows any
-origin while the mode is `off`. Controllers are `Viewer` unless a row says otherwise.
+origin while the mode is `off`. Controllers are `Viewer` unless a row says otherwise. Through
+Cloudflare (`Cf-Connecting-Ip`), the UI proxy answers `405` to the deprecated `GET` aliases (UI 1.19.0).
 
 ### Nodes and configuration (`api/nodes`)
 
@@ -58,6 +60,7 @@ origin while the mode is `off`. Controllers are `Viewer` unless a row says other
 | GET | `/api/nodes/{id}/devices/status` | Device states, fetched from the node | UI |
 | GET | `/api/nodes/{id}/documents` | The node's `NodeDocument[]` ([ADR 0023](../adr/0023-node-documents.md)). `404` offline or older node, `502` node failed. | UI |
 | GET | `/api/nodes/{id}/documents/{name}` | One document, at most 20 MB. `400` not a document name (`NodeDocuments`), `404`, `502` as above. | UI |
+| GET | `/api/nodes/{id}/downloads/{name}` | A node's stored image (Orchestrator 1.30.0, [ADR 0025](../adr/0025-remote-ui-access.md)), for a UI that can't reach the node: JPEG, PNG, GIF or WebP, at most 20 MB. `400` not a file name, `404`, `502` node failed or not an image. | UI (over https) |
 | GET | `/api/nodes/{id}/device/templates` | Device templates, fetched from the online node | UI |
 | POST | `/api/nodes/{nodeId}/devices/{deviceId}/authorization` | Connects a device to its account (Orchestrator with Core 2.4.0): body `{ redirectUri, origin }` (`redirectUri` ends in `/api/oauth/callback`), returns `{ authorizeUrl }` for a popup. Keeps a single-use `state` for 10 minutes; `404` unknown or offline node, the node's `400`/`404`/`409`, `429` 100 sign-ins pending, `502`. Admin. | UI |
 | GET | `/api/oauth/callback` | Where the provider sends the browser back (`code`, `state`, or `error`). Anonymous: the `state` is the credential, used once. Passes the code to the node's `.../authorization/complete`; returns a page that posts the result to the UI's `origin` and closes. `400` unknown or expired state. | Browser |

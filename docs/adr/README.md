@@ -47,6 +47,7 @@ one's status line. Don't rewrite history.
 | [0022](0022-voice-satellites.md) | Voice satellites: the speech pipeline in the node, answers from workflows | Accepted |
 | [0023](0023-node-documents.md) | Node documents: files that devices write, served by the node | Accepted |
 | [0024](0024-device-recovery-health-and-restart.md) | Device recovery by the node, health events, in-memory logs and restart commands | Accepted |
+| [0025](0025-remote-ui-access.md) | Remote UI and Mobile access through a Cloudflare Tunnel and Cloudflare Access | Accepted |
 
 ADRs 0004–0013 accept the target architecture items A1–A10. Accepted means the direction is
 decided; the work itself is scheduled in the [roadmap](../../ROADMAP.md) and is not implemented

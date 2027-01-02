@@ -12,6 +12,7 @@ ports, APIs) are in [../contracts/](../contracts/). The design is described in
 | [first-configuration.md](first-configuration.md) | Configure your first node in the UI, test a webhook, create a variable |
 | [deployment.md](deployment.md) | Raspberry Pi and ESP32 nodes, InfluxDB/Grafana, metrics, mobile app, Matter, several hosts, operations |
 | [automation.md](automation.md) | Build automations on the UI's Workflows page: the RIoT activities, schedules and sunrise/sunset, Run LLM, the workflow templates |
+| [remote-ui-access.md](remote-ui-access.md) | Use the UI and the Mobile app away from home through a Cloudflare Tunnel behind a Cloudflare Access login |
 | [remote-ai-access.md](remote-ai-access.md) | Let AI assistants (Claude, ChatGPT, VS Code) use RIoT2 through MCP, on the LAN or from the internet with Cloudflare |
 | [netatmo.md](netatmo.md) | Connect Netatmo cameras, alarms and weather stations from the UI, and receive their events through a Cloudflare Tunnel |
 | [google-cast.md](google-cast.md) | Make voice announcements on Google Home and other Cast speakers from workflows ("Sauna is ready") |

@@ -154,7 +154,8 @@ UI's dashboard in a WebView, and receives Firebase push notifications on the top
 `notifications`.
 
 - It needs your own Firebase project. Restrict the API key to the app.
-- Point it at the UI's URL from its Settings screen.
+- Point it at the UI's URL from its Settings screen. To use it away from home too, see
+  [remote-ui-access.md](remote-ui-access.md).
 - Allow notifications when the app asks. On Android 13 or later, pushes stay hidden until the app is
   allowed to show notifications. If you denied the prompt, allow them in the system settings
   (*Apps > RIoT2 > Notifications*).

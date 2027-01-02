@@ -10,8 +10,9 @@
 #
 # Optional files, added with -f: compose.influx.yml (InfluxDB, Grafana and the connector),
 # compose.observability.yml (metrics: OpenTelemetry Collector, Prometheus and Grafana) and
-# compose.matter.yml (host networking for the Matter bridge) and compose.mcp-cloudflare.yml (ChatGPT
-# and Claude from the internet through a Cloudflare Tunnel, ADR 0018). compose.node-raspi.yml runs a node
+# compose.matter.yml (host networking for the Matter bridge), compose.ui-cloudflare.yml (the UI and
+# Mobile app from the internet through a Cloudflare Tunnel, ADR 0025) and compose.mcp-cloudflare.yml
+# (ChatGPT and Claude through the same tunnel, ADR 0018). compose.node-raspi.yml runs a node
 # on a Raspberry Pi on its own.
 #
 # Backups: the orchestrator writes configuration backups (RIOT2_BACKUP_SCHEDULE); backup.sh and
@@ -150,6 +151,8 @@ services:
       VITE_MQTT_PASSWORD: ${RIOT2_MQTT_PASSWORD:?set RIOT2_MQTT_PASSWORD in .env}
       # The browser reaches the API through the UI's own origin: nginx proxies /api and /realtime.
       ORCHESTRATOR_UPSTREAM: http://orchestrator:8080
+      # Over https (remote access, compose.ui-cloudflare.yml) the browser reaches the broker at /mqtt.
+      MQTT_WS_UPSTREAM: http://mosquitto:9001
       TZ: ${TZ:-Europe/Helsinki}
     ports:
       - "${RIOT2_UI_HOST_PORT:-80}:8080"
